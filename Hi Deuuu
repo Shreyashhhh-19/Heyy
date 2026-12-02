@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bol Na - I'm Sorry</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg,#ffd6e7,#f9a8d4,#ffe4ec);
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+}
+
+.card {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+h1 {
+  color: #c2185b;
+  font-size: 38px;
+  margin-bottom: 20px;
+}
+
+.teddy {
+  font-size: 130px;
+  animation: bounce 2s infinite;
+}
+
+.sign {
+  background: white;
+  color: #e91e63;
+  border: 3px solid #e91e63;
+  border-radius: 15px;
+  padding: 12px 25px;
+  font-size: 23px;
+  font-weight: bold;
+  margin-top: 10px;
+  transform: rotate(-5deg);
+}
+
+.sorry {
+  position: fixed;
+  color: #c2185b;
+  font-size: 20px;
+  font-weight: bold;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: appear .85s ease-out forwards;
+}
+
+@keyframes bounce {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+@keyframes appear {
+  0% {
+    opacity: 1;
+    transform: scale(.6);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.3) translateY(-35px);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>Bol Na…!!!</h1>
+  <div class="teddy">🧸</div>
+  <div class="sign">I'M SORRY</div>
+</div>
+
+<script>
+let active = false;
+let timer = null;
+let x = 0;
+let y = 0;
+
+function showMessages() {
+
+  for (let i = 0; i < 5; i++) {
+
+    const msg = document.createElement("div");
+
+    msg.className = "sorry";
+    msg.textContent = "Scoobyy";
+
+    msg.style.left =
+      (x + Math.random() * 60 - 30) + "px";
+
+    msg.style.top =
+      (y + Math.random() * 60 - 30) + "px";
+
+    document.body.appendChild(msg);
+
+    setTimeout(() => msg.remove(), 850);
+  }
+}
+
+function start(e) {
+
+  e.preventDefault();
+
+  if (active) return;
+
+  active = true;
+
+  x = e.clientX;
+  y = e.clientY;
+
+  showMessages();
+
+  // 5 Scoobyy messages every second
+  timer = setInterval(showMessages, 1000);
+}
+
+function move(e) {
+
+  if (!active) return;
+
+  x = e.clientX;
+  y = e.clientY;
+}
+
+function stop() {
+
+  active = false;
+
+  clearInterval(timer);
+  timer = null;
+}
+
+document.addEventListener("pointerdown", start);
+document.addEventListener("pointermove", move);
+document.addEventListener("pointerup", stop);
+document.addEventListener("pointercancel", stop);
+
+document.addEventListener("contextmenu", e => e.preventDefault());
+</script>
+
+</body>
+</html>
